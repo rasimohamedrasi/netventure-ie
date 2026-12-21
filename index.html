@@ -424,7 +424,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div><p class="eyebrow">Service desk at a glance</p><h2 style="margin-top:14px">Numbers, not promises.</h2></div>
-        <p>Updated daily from our service desk and operational reporting<span id="stats-updated"></span>.</p>
+        <p>Updated monthly from our service desk and operational reporting<span id="stats-updated"></span>.</p>
       </div>
       <div class="kpis reveal">
         <div class="kpi"><small>Client environments</small><strong id="k-users">–</strong><span>end users supported</span></div>
@@ -705,7 +705,7 @@
     const S = NV_STATS, sec = document.getElementById("performance");
     const $ = id => document.getElementById(id), fmt = n => n.toLocaleString("en-IE");
     const hm = h => { const t = Math.round(h*60), H = Math.floor(t/60), M = t%60; return H ? `${H} h ${M} m` : `${M} min`; };
-    $("stats-updated").textContent = ` · last updated ${new Date().toLocaleDateString("en-IE", {day:"numeric", month:"long", year:"numeric"})}`;
+    $("stats-updated").textContent = ` · last updated ${new Date().toLocaleDateString("en-IE", {month:"long", year:"numeric"})}`;
     $("k-users").textContent = fmt(S.endUsers);
     $("k-done").textContent = fmt(S.completedRequests);
     $("k-resp").textContent = `${S.avgResponseMin} min`;
