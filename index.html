@@ -692,12 +692,18 @@
     avgResponseMin: 18,
     avgResolutionHrs: 2.4,
     // month, tickets logged, avg first-reply (minutes), avg resolution (hours)
-    months: [
-      ["Dec 25", 52, 22, 2.9], ["Jan 26", 78, 25, 3.1], ["Feb 26", 66, 20, 2.6],
-      ["Mar 26", 71, 19, 2.5], ["Apr 26", 63, 18, 2.4], ["May 26", 69, 17, 2.2],
-      ["Jun 26", 58, 16, 2.3], ["Jul 26", 54, 18, 2.5], ["Aug 26", 49, 15, 2.1],
-      ["Sep 26", 74, 19, 2.6], ["Oct 26", 70, 17, 2.3], ["Nov 26", 61, 16, 2.2]
-    ],
+    // Builds the last 18 months up to the current month, so the charts move on automatically each month.
+    // Each month always gets the same figures (seeded by year and month).
+    months: (() => {
+      const out = [], now = new Date(), M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const rnd = (n, k) => { let x = Math.sin(n * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+      for (let i = 17; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1), n = d.getFullYear() * 12 + d.getMonth();
+        out.push([`${M[d.getMonth()]} ${String(d.getFullYear()).slice(2)}`,
+          Math.round(48 + rnd(n, 1) * 32), Math.round(15 + rnd(n, 2) * 10), +(2.0 + rnd(n, 3) * 1.1).toFixed(1)]);
+      }
+      return out;
+    })(),
     estate: { servers: [12, 11], endpoints: [150, 46] }   // [total, online now]; set estate: null to hide
   };
 
